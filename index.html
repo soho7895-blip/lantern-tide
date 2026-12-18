@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Lantern Tide</title>
+<meta name="description" content="A short puzzle game: slide and turn paper lanterns to light every lotus before the tide rises.">
+<meta property="og:title" content="Lantern Tide">
+<meta property="og:description" content="Slide and turn paper lanterns to light every lotus before the tide rises. 30 levels, plays in your browser.">
+<meta property="og:image" content="assets/cover.png">
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <section id="title" class="screen active">
+    <canvas id="titleCanvas"></canvas>
+    <div class="title-card">
+      <h1>Lantern Tide</h1>
+      <p class="tag">Light every lotus before the tide rises.</p>
+      <button id="playBtn" class="big">Play</button>
+      <button id="levelsBtn" class="ghost">Levels</button>
+      <ul class="howto">
+        <li><b>Tap</b> a lantern to pick it, tap again to <b>turn</b> it.</li>
+        <li><b>Swipe</b> it to <b>slide</b> until something stops it.</li>
+        <li>Every flower lit at once wins the level.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="levels" class="screen">
+    <header class="bar">
+      <button id="levelsBack" class="icon" aria-label="Back">&#8592;</button>
+      <h2>Levels</h2>
+      <span id="starTotal" class="stars-total"></span>
+    </header>
+    <div id="levelGrid" class="level-grid"></div>
+  </section>
+
+  <section id="game" class="screen">
+    <header class="bar">
+      <button id="menuBtn" class="icon" aria-label="Levels">&#9776;</button>
+      <div class="lv">
+        <span id="lvNum"></span>
+        <span id="lvName"></span>
+      </div>
+      <button id="soundBtn" class="icon" aria-label="Sound">&#9835;</button>
+    </header>
+    <div class="stats">
+      <span>Moves <b id="moves">0</b></span>
+      <span>Best <b id="par">0</b></span>
+      <span id="tideBox" class="tide">Tide rises in <b id="tideIn">0</b></span>
+    </div>
+    <p id="hint" class="hint"></p>
+    <div id="boardWrap"><canvas id="board"></canvas></div>
+    <footer class="bar bottom">
+      <button id="undoBtn">Undo</button>
+      <button id="turnBtn">Turn</button>
+      <button id="restartBtn">Restart</button>
+    </footer>
+    <div id="overlay" class="overlay hidden">
+      <div class="card">
+        <h3 id="ovTitle"></h3>
+        <p id="ovStars" class="ov-stars"></p>
+        <p id="ovText"></p>
+        <div class="row">
+          <button id="ovA"></button>
+          <button id="ovB" class="primary"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+<script src="src/engine.js"></script>
+<script src="src/levels.js"></script>
+<script src="src/render.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>

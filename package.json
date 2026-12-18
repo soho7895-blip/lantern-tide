@@ -1,0 +1,17 @@
+{
+  "name": "lantern-tide",
+  "version": "1.0.0",
+  "description": "A small web puzzle game: slide and turn paper lanterns to light every lotus before the tide rises.",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "levels": "node tools/build-levels.mjs",
+    "test": "node tools/smoke.cjs",
+    "video": "node tools/video.cjs",
+    "assets": "node tools/assets.cjs"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "^0.1.80",
+    "jsdom": "^24.1.0"
+  }
+}
