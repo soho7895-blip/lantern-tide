@@ -129,7 +129,7 @@
         A.win();
         var last = cur.idx === LEVELS.length - 1;
         showOverlay('Bloom!', starText(stars),
-          'Solved in ' + cur.state.moves + ' moves. Best possible: ' + LEVELS[cur.idx].par + '.' +
+          'Solved in ' + cur.state.moves + (cur.state.moves === 1 ? ' move' : ' moves') + '. Best possible: ' + LEVELS[cur.idx].par + '.' +
           (last ? ' You lit the whole harbor. Thank you for playing!' : ''),
           'Replay', function () { startLevel(cur.idx); },
           last ? 'Levels' : 'Next', function () { if (last) show('levels'); else startLevel(cur.idx + 1); });
